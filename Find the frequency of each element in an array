@@ -1,0 +1,51 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Get array size
+        System.out.print("Enter the size of array: ");
+        int n = sc.nextInt();
+
+        // Declare array
+        int a[] = new int[n];
+
+        // Get array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        // Create visited array
+        boolean visited[] = new boolean[n];
+
+        // Find frequency
+        System.out.println("Frequency of each element:");
+
+        for (int i = 0; i < n; i++) {
+
+            // Skip already counted elements
+            if (visited[i]) {
+                continue;
+            }
+
+            int count = 1;
+
+            for (int j = i + 1; j < n; j++) {
+
+                if (a[i] == a[j]) {
+                    count++;
+                    visited[j] = true;
+                }
+            }
+
+            // Display frequency
+            System.out.println(a[i] + " occurs " + count + " times");
+        }
+
+        sc.close();
+    }
+}
