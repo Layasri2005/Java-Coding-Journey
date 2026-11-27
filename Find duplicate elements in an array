@@ -1,0 +1,46 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the size of array: ");
+        int n = sc.nextInt();
+
+        int a[] = new int[n];
+
+        System.out.println("Enter array elements:");
+
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        boolean visited[] = new boolean[n];
+
+        System.out.println("Duplicate elements are:");
+
+        for (int i = 0; i < n; i++) {
+
+            if (visited[i]) {
+                continue;
+            }
+
+            boolean found = false;
+
+            for (int j = i + 1; j < n; j++) {
+
+                if (a[i] == a[j]) {
+                    visited[j] = true;
+                    found = true;
+                }
+            }
+
+            if (found) {
+                System.out.println(a[i]);
+            }
+        }
+
+        sc.close();
+    }
+}
